@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="task2.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Register</h2>
+
+        <form id="registerForm" novalidate>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password">
+                <small class="error"></small>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("registerForm");
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const confirmPasswordInput = document.getElementById("confirmPassword");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            validateForm();
+        });
+
+        function validateForm() {
+            let isValid = true;
+
+            if (nameInput.value.trim() === "") {
+                showError(nameInput, "Name is required");
+                isValid = false;
+            } else if (!isValidName(nameInput.value)) {
+                showError(nameInput, "Name should contain only alphabets");
+                isValid = false;
+            } else {
+                clearError(nameInput);
+            }
+
+
+            if (emailInput.value.trim() === "") {
+                showError(emailInput, "Email is required");
+                isValid = false;
+            } else if (!isValidEmail(emailInput.value)) {
+                showError(emailInput, "Enter a valid email");
+                isValid = false;
+            } else {
+                clearError(emailInput);
+            }
+
+            if (passwordInput.value.trim() === "") {
+                showError(passwordInput, "Password is required");
+                isValid = false;
+            } else {
+                clearError(passwordInput);
+            }
+
+            if (confirmPasswordInput.value.trim() === "") {
+                showError(confirmPasswordInput, "Confirm your password");
+                isValid = false;
+            } else if (passwordInput.value !== confirmPasswordInput.value) {
+                showError(confirmPasswordInput, "Passwords do not match");
+                isValid = false;
+            } else {
+                clearError(confirmPasswordInput);
+            }
+
+            if (isValid) {
+                alert("Registration Successful!");
+                form.reset();
+            }
+        }
+
+        function showError(input, message) {
+            const formGroup = input.parentElement;
+            const error = formGroup.querySelector(".error");
+            error.textContent = message;
+        }
+
+        function clearError(input) {
+            const formGroup = input.parentElement;
+            const error = formGroup.querySelector(".error");
+            error.textContent = "";
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function isValidName(name) {
+            return /^[A-Za-z\s]+$/.test(name);
+        }
+    </script>
+</body>
+</html>
